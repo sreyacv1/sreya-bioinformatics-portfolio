@@ -71,6 +71,8 @@ test("contains explicit responsive and reduced-motion handling", () => {
   assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*\.ascii-portrait/);
   assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*\.intro-panel/);
   assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*html:not\(\.motion-override\)/);
+  assert.match(css, /html\.motion-reduce\s+\.site-intro/);
+  assert.match(css, /\.js\.motion-reduce\s+\.reveal/);
 });
 
 test("includes visible focus and usable hit-area contracts", () => {

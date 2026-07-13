@@ -79,6 +79,12 @@ function shouldReduceMotion(prefersReducedMotion, hasExplicitOverride) {
   return Boolean(prefersReducedMotion && !hasExplicitOverride);
 }
 
+function resolveMotionPreference(queryPreference, storedPreference, prefersReducedMotion) {
+  if (queryPreference === "on" || queryPreference === "off") return queryPreference;
+  if (storedPreference === "on" || storedPreference === "off") return storedPreference;
+  return prefersReducedMotion ? "off" : "on";
+}
+
 const INTRO_TIMING = Object.freeze({
   start: 100,
   resolveEnd: 850,
@@ -154,6 +160,7 @@ globalThis.PortfolioCore = Object.freeze({
   activateProjectTrigger,
   isNonNegativeTabIndex,
   shouldReduceMotion,
+  resolveMotionPreference,
   createAsciiFrame,
   createTimedAsciiFrame,
   createIntroFinisher,
@@ -165,7 +172,10 @@ globalThis.PortfolioCore = Object.freeze({
 if (typeof document !== "undefined" && typeof window !== "undefined") {
   const root = document.documentElement;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const reduceMotion = shouldReduceMotion(reducedMotion.matches, root.classList.contains("motion-override"));
+  const classPreference = root.classList.contains("motion-override")
+    ? "on"
+    : (root.classList.contains("motion-reduce") ? "off" : null);
+  const reduceMotion = resolveMotionPreference(null, classPreference, reducedMotion.matches) === "off";
   const finePointer = window.matchMedia("(pointer: fine)");
   const intro = document.getElementById("intro");
   const asciiPortrait = document.getElementById("ascii-portrait");
@@ -175,12 +185,21 @@ if (typeof document !== "undefined" && typeof window !== "undefined") {
   const modal = document.getElementById("project-modal");
   const modalCard = modal?.querySelector(".modal-card");
   const toast = document.getElementById("toast");
+  const motionControl = document.querySelector(".motion-control");
   let menuHideTimer;
   let modalTrigger = null;
   let toastTimer;
   let introFrame;
 
   root.classList.add("js");
+
+  if (motionControl) {
+    motionControl.href = reduceMotion ? "?motion=on" : "?motion=off";
+    motionControl.textContent = reduceMotion ? "Enable motion" : "Reduce motion";
+    motionControl.setAttribute("aria-label", reduceMotion
+      ? "Enable portfolio animations"
+      : "Reduce portfolio animations");
+  }
 
   const menuIsOpen = () => Boolean(mobileMenu?.classList.contains("open"));
   const modalIsOpen = () => Boolean(modal && !modal.hidden);

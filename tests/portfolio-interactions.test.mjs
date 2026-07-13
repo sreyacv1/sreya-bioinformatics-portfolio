@@ -72,6 +72,15 @@ test("an explicit replay request overrides the system reduced-motion branch", ()
   assert.equal(portfolio?.shouldReduceMotion(false, false), false);
 });
 
+test("an explicit or saved motion choice persists beyond one replay URL", () => {
+  assert.equal(portfolio?.resolveMotionPreference("on", null, true), "on");
+  assert.equal(portfolio?.resolveMotionPreference(null, "on", true), "on");
+  assert.equal(portfolio?.resolveMotionPreference("off", "on", false), "off");
+  assert.equal(portfolio?.resolveMotionPreference(null, "off", false), "off");
+  assert.equal(portfolio?.resolveMotionPreference(null, null, true), "off");
+  assert.equal(portfolio?.resolveMotionPreference(null, null, false), "on");
+});
+
 test("builds deterministic DNA noise and resolves to the ASCII portrait", () => {
   const lines = ["@#%", " +*"];
   const first = portfolio?.createAsciiFrame(lines, 0.25, 1729);

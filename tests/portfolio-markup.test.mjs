@@ -93,9 +93,12 @@ test("provides live role phrases and contact autocomplete metadata", () => {
   assert.match(html, /id="sender-email"[^>]*autocomplete="email"/);
 });
 
-test("offers an explicit one-load motion replay without weakening the default preference", () => {
-  assert.match(html, /class="text-action replay-intro" href="\?motion=on">Play intro<\/a>/);
+test("persists the visitor's motion choice and exposes a reversible control", () => {
+  assert.match(html, /localStorage\.getItem\("portfolio-motion"\)/);
+  assert.match(html, /localStorage\.setItem\("portfolio-motion"/);
+  assert.match(html, /class="text-action motion-control" href="\?motion=off">Reduce motion<\/a>/);
   assert.match(html, /classList\.add\("motion-override"\)/);
+  assert.match(html, /classList\.add\("motion-reduce"\)/);
 });
 
 test("deployment guidance excludes source and temporary media", () => {

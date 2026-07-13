@@ -6,7 +6,39 @@
   <meta name="description" content="Sreya's interactive bioinformatics and genomics portfolio.">
   <meta name="theme-color" content="#d7192d">
   <title>Sreya | Bioinformatics &amp; Genomics</title>
-  <script>document.documentElement.classList.add("intro-pending");if(new URLSearchParams(location.search).get("motion")==="on"){document.documentElement.classList.add("motion-override")}setTimeout(function(){document.documentElement.classList.remove("intro-pending")},2300);</script>
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const queryMotion = new URLSearchParams(location.search).get("motion");
+      const isMotionChoice = value => value === "on" || value === "off";
+      let savedMotion = null;
+
+      try {
+        savedMotion = localStorage.getItem("portfolio-motion");
+        if (isMotionChoice(queryMotion)) {
+          localStorage.setItem("portfolio-motion", queryMotion);
+          savedMotion = queryMotion;
+        }
+      } catch {
+        savedMotion = null;
+      }
+
+      const systemMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "off" : "on";
+      const motion = isMotionChoice(queryMotion)
+        ? queryMotion
+        : (isMotionChoice(savedMotion) ? savedMotion : systemMotion);
+
+      root.classList.add("intro-pending");
+      if (motion === "on") {
+        root.classList.add("motion-override");
+      } else {
+        root.classList.add("motion-reduce");
+      }
+      window.setTimeout(function () {
+        root.classList.remove("intro-pending");
+      }, 2300);
+    }());
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -65,7 +97,7 @@
         <div class="hero-actions">
           <a class="button button-dark" href="#projects">Explore my work <span aria-hidden="true">↘</span></a>
           <a class="text-action" href="#contact">Let's connect</a>
-          <a class="text-action replay-intro" href="?motion=on">Play intro</a>
+          <a class="text-action motion-control" href="?motion=off">Reduce motion</a>
         </div>
       </div>
       <div class="hero-media reveal" data-delay="120">

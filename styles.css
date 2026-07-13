@@ -2509,6 +2509,48 @@ body.intro-active {
   }
 }
 
+html.motion-reduce {
+  scroll-behavior: auto;
+}
+
+html.motion-reduce *,
+html.motion-reduce *::before,
+html.motion-reduce *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+html.motion-reduce .site-intro,
+html.motion-reduce .ascii-portrait,
+html.motion-reduce .intro-panel,
+html.motion-reduce .intro-scanline {
+  display: none !important;
+  animation: none !important;
+  transition: none !important;
+}
+
+html.motion-reduce .marquee-track {
+  transform: none !important;
+}
+
+.js.motion-reduce .reveal {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+.js.motion-reduce .site-header,
+.js.motion-reduce .hero-copy,
+.js.motion-reduce .hero-media,
+.js.motion-reduce .hero-meta,
+.js.motion-reduce .hero-actions {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html:not(.motion-override) {
     scroll-behavior: auto;
