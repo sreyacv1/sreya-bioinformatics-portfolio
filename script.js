@@ -82,7 +82,7 @@ function shouldReduceMotion(prefersReducedMotion, hasExplicitOverride) {
 function resolveMotionPreference(queryPreference, storedPreference, prefersReducedMotion) {
   if (queryPreference === "on" || queryPreference === "off") return queryPreference;
   if (storedPreference === "on" || storedPreference === "off") return storedPreference;
-  return prefersReducedMotion ? "off" : "on";
+  return "on";
 }
 
 const INTRO_TIMING = Object.freeze({
@@ -171,11 +171,10 @@ globalThis.PortfolioCore = Object.freeze({
 
 if (typeof document !== "undefined" && typeof window !== "undefined") {
   const root = document.documentElement;
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const classPreference = root.classList.contains("motion-override")
     ? "on"
     : (root.classList.contains("motion-reduce") ? "off" : null);
-  const reduceMotion = resolveMotionPreference(null, classPreference, reducedMotion.matches) === "off";
+  const reduceMotion = resolveMotionPreference(null, classPreference) === "off";
   const finePointer = window.matchMedia("(pointer: fine)");
   const intro = document.getElementById("intro");
   const asciiPortrait = document.getElementById("ascii-portrait");

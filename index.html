@@ -23,10 +23,9 @@
         savedMotion = null;
       }
 
-      const systemMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "off" : "on";
       const motion = isMotionChoice(queryMotion)
         ? queryMotion
-        : (isMotionChoice(savedMotion) ? savedMotion : systemMotion);
+        : (isMotionChoice(savedMotion) ? savedMotion : "on");
 
       root.classList.add("intro-pending");
       if (motion === "on") {

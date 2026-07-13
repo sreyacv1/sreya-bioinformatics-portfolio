@@ -72,12 +72,12 @@ test("an explicit replay request overrides the system reduced-motion branch", ()
   assert.equal(portfolio?.shouldReduceMotion(false, false), false);
 });
 
-test("an explicit or saved motion choice persists beyond one replay URL", () => {
+test("a fresh browser defaults to motion while explicit choices persist", () => {
   assert.equal(portfolio?.resolveMotionPreference("on", null, true), "on");
   assert.equal(portfolio?.resolveMotionPreference(null, "on", true), "on");
   assert.equal(portfolio?.resolveMotionPreference("off", "on", false), "off");
   assert.equal(portfolio?.resolveMotionPreference(null, "off", false), "off");
-  assert.equal(portfolio?.resolveMotionPreference(null, null, true), "off");
+  assert.equal(portfolio?.resolveMotionPreference(null, null, true), "on");
   assert.equal(portfolio?.resolveMotionPreference(null, null, false), "on");
 });
 
