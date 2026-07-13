@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sreya's interactive bioinformatics and genomics portfolio.">
+  <meta name="theme-color" content="#d7192d">
+  <title>Sreya | Bioinformatics &amp; Genomics</title>
+  <script>document.documentElement.classList.add("intro-pending");if(new URLSearchParams(location.search).get("motion")==="on"){document.documentElement.classList.add("motion-override")}setTimeout(function(){document.documentElement.classList.remove("intro-pending")},2300);</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="site-intro" id="intro" aria-hidden="true">
+    <div class="intro-panel intro-panel-top"></div>
+    <div class="intro-panel intro-panel-bottom"></div>
+    <div class="intro-content">
+      <p class="intro-kicker">BIOINFORMATICS / PORTFOLIO</p>
+      <div class="ascii-frame">
+        <img class="intro-real-portrait" src="assets/images/sreya-hero.png" alt="" width="1200" height="1600">
+        <pre class="ascii-portrait" id="ascii-portrait"></pre>
+        <div class="intro-scanline"></div>
+      </div>
+      <strong class="intro-brand">SREYA<span>.</span></strong>
+      <div class="intro-progress"><span></span></div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Sreya home">SREYA<span>.</span></a>
+    <nav class="desktop-nav" aria-label="Primary navigation">
+      <a href="#about">About</a>
+      <a href="#learning">Learning</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+    </nav>
+    <a class="header-cta" href="#contact">Let's connect</a>
+    <button class="menu-button" id="menu-button" type="button" aria-label="Open menu"
+      aria-controls="mobile-menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation"
+    aria-hidden="true" hidden>
+    <a href="#about">About</a>
+    <a href="#learning">Learning</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span class="status-dot"></span> Open to internships &amp; learning opportunities</p>
+        <p class="hero-intro">Hi, I'm Sreya.</p>
+        <p class="hero-role">Currently exploring <span class="typed-text"
+            data-words='["Bioinformatics","Genomics","Biological data"]'>Bioinformatics</span></p>
+        <h1>I decode <span>biological data</span></h1>
+        <p class="hero-summary">A B.Tech Bioinformatics student exploring genomics,
+          computational biology, and the stories hidden inside complex datasets.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#projects">Explore my work <span aria-hidden="true">↘</span></a>
+          <a class="text-action" href="#contact">Let's connect</a>
+          <a class="text-action replay-intro" href="?motion=on">Play intro</a>
+        </div>
+      </div>
+      <div class="hero-media reveal" data-delay="120">
+        <picture class="hero-portrait">
+          <source type="image/webp" srcset="assets/images/sreya-hero.webp">
+          <img src="assets/images/sreya-hero.png"
+            alt="Portrait of Sreya, a bioinformatics student"
+            width="1200" height="1600" fetchpriority="high">
+        </picture>
+        <div class="hero-annotations" aria-hidden="true">
+          <span class="data-label label-genomics">GENOMICS</span>
+          <span class="data-label label-data">DATA / 01</span>
+          <span class="data-label label-discovery">DISCOVERY</span>
+          <div class="sequence-orbit">ATG · CGT · GCA · TAA</div>
+        </div>
+      </div>
+      <div class="hero-meta">
+        <p><span>Based in</span>Malappuram, Kerala</p>
+        <p><span>Studying at</span>SASTRA, Thanjavur</p>
+        <p><span>Direction</span>Bioinformatics / Genomics</p>
+      </div>
+    </section>
+
+    <section class="identity-band" aria-labelledby="identity-heading">
+      <div class="identity-word" aria-hidden="true">BIOINFORMATICS</div>
+      <div class="identity-statement reveal">
+        <p class="eyebrow">Where biology meets computation</p>
+        <h2 id="identity-heading">Biology gives me the questions. Data gives me a way to investigate them.</h2>
+      </div>
+      <div class="marquee" aria-label="Areas of interest">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <span>GENOMICS</span><i></i><span>BIOINFORMATICS</span><i></i><span>DATA ANALYSIS</span><i></i><span>COMPUTATIONAL BIOLOGY</span><i></i><span>PRECISION MEDICINE</span><i></i>
+          </div>
+          <div class="marquee-group" aria-hidden="true">
+            <span>GENOMICS</span><i></i><span>BIOINFORMATICS</span><i></i><span>DATA ANALYSIS</span><i></i><span>COMPUTATIONAL BIOLOGY</span><i></i><span>PRECISION MEDICINE</span><i></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section" id="about">
+      <div class="section-heading reveal">
+        <span class="section-index">01</span>
+        <p class="eyebrow">About me</p>
+        <h2>Curiosity at the intersection of <span>biology and computation.</span></h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-copy reveal">
+          <p class="large-copy">
+            I’m a bioinformatics student fascinated by how code and data can help us understand
+            biological systems, genetic variation and human health.
+          </p>
+          <p>
+            I am currently developing the scientific and computational foundations needed for a
+            future role in bioinformatics or genomics analysis. This portfolio documents that
+            journey honestly—from learning core tools to building practical, reproducible projects.
+          </p>
+          <p>
+            I value clear thinking, careful analysis and continuous learning. I’m looking for
+            internships, mentorship and collaborative opportunities where I can contribute while
+            gaining meaningful hands-on experience.
+          </p>
+        </div>
+
+        <div class="principles reveal" data-delay="100">
+          <article class="principle-card">
+            <span>01</span>
+            <h3>Learn deeply</h3>
+            <p>Understand the biology and the computation—not just the button to click.</p>
+          </article>
+          <article class="principle-card">
+            <span>02</span>
+            <h3>Work reproducibly</h3>
+            <p>Keep analyses organised, documented and easy for others to understand.</p>
+          </article>
+          <article class="principle-card">
+            <span>03</span>
+            <h3>Ask better questions</h3>
+            <p>Let scientific curiosity guide the tools, methods and interpretation.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section section-dark" id="learning">
+      <div class="section-heading reveal">
+        <span class="section-index">02</span>
+        <p class="eyebrow">Learning roadmap</p>
+        <h2>Skills I’m building for <span>data-driven biology.</span></h2>
+        <p class="section-note">These are learning areas—not claims of professional mastery.</p>
+      </div>
+
+      <div class="skills-layout">
+        <div class="skill-map reveal">
+          <article class="skill-group">
+            <div class="skill-icon" aria-hidden="true">&lt;/&gt;</div>
+            <div>
+              <p class="skill-kicker">Computational foundations</p>
+              <h3>Programming &amp; data</h3>
+              <div class="tag-list">
+                <span>Python</span><span>R</span><span>SQL</span><span>Linux</span><span>Git</span><span>Statistics</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="skill-group">
+            <div class="skill-icon" aria-hidden="true">AT</div>
+            <div>
+              <p class="skill-kicker">Biological foundations</p>
+              <h3>Genomics &amp; molecular biology</h3>
+              <div class="tag-list">
+                <span>Genetics</span><span>Genomics</span><span>Proteomics</span><span>Sequence analysis</span><span>NGS concepts</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="skill-group">
+            <div class="skill-icon" aria-hidden="true">∿</div>
+            <div>
+              <p class="skill-kicker">Analysis toolkit</p>
+              <h3>Bioinformatics workflows</h3>
+              <div class="tag-list">
+                <span>NCBI</span><span>BLAST</span><span>Biopython</span><span>Galaxy</span><span>Data visualisation</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="roadmap-card reveal" data-delay="120">
+          <div class="roadmap-header">
+            <span>My next milestones</span>
+            <span class="live-badge">In progress</span>
+          </div>
+          <ol class="roadmap-list">
+            <li class="active">
+              <span class="roadmap-number">01</span>
+              <div><strong>Strengthen Python and statistics</strong><p>Clean, analyse and visualise biological datasets.</p></div>
+            </li>
+            <li>
+              <span class="roadmap-number">02</span>
+              <div><strong>Build sequence-analysis projects</strong><p>Work with FASTA/FASTQ files and public databases.</p></div>
+            </li>
+            <li>
+              <span class="roadmap-number">03</span>
+              <div><strong>Learn reproducible workflows</strong><p>Use Git, notebooks and clear project documentation.</p></div>
+            </li>
+            <li>
+              <span class="roadmap-number">04</span>
+              <div><strong>Gain real-world exposure</strong><p>Contribute through internships, research or collaboration.</p></div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section" id="projects">
+      <div class="section-heading reveal">
+        <span class="section-index">03</span>
+        <p class="eyebrow">Project lab</p>
+        <h2>Ideas becoming <span>practical experience.</span></h2>
+        <p class="section-note">Starter project concepts for Sreya to build and replace with completed work.</p>
+        <noscript><p class="no-script-note">Project-plan dialogs require JavaScript; the project summaries remain available below.</p></noscript>
+      </div>
+
+      <div class="project-grid">
+        <article class="project-card project-featured reveal" data-project="sequence">
+          <div class="project-topline">
+            <span class="project-status concept">Project concept</span>
+            <span>01</span>
+          </div>
+          <div class="project-art sequence-art" aria-hidden="true">
+            <div class="sequence-code">
+              <span>ATGCGTACGTTAGC</span>
+              <span>CGTATCGGACTGAA</span>
+              <span>TTCAGTCGATACGC</span>
+              <span>GCTAATGCGTACGT</span>
+            </div>
+            <div class="scan-line"></div>
+          </div>
+          <div class="project-copy">
+            <p class="eyebrow">Python · Biopython · FASTA</p>
+            <h3>DNA Sequence Insight Tool</h3>
+            <p>A beginner-friendly tool to calculate GC content, sequence length, nucleotide frequency and basic sequence statistics.</p>
+            <button class="text-link project-open" type="button" aria-haspopup="dialog"
+              aria-controls="project-modal" disabled>View project plan <span aria-hidden="true">↗</span></button>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-delay="80" data-project="expression">
+          <div class="project-topline">
+            <span class="project-status concept">Project concept</span>
+            <span>02</span>
+          </div>
+          <div class="project-art chart-art" aria-hidden="true">
+            <div class="chart-bars">
+              <span style="--h:34%"></span><span style="--h:71%"></span><span style="--h:48%"></span><span style="--h:88%"></span><span style="--h:61%"></span><span style="--h:42%"></span><span style="--h:76%"></span>
+            </div>
+          </div>
+          <div class="project-copy">
+            <p class="eyebrow">R · Statistics · Visualisation</p>
+            <h3>Gene Expression Explorer</h3>
+            <p>An exploratory analysis of a public gene-expression dataset with clean visualisations and biological interpretation.</p>
+            <button class="text-link project-open" type="button" aria-haspopup="dialog"
+              aria-controls="project-modal" disabled>View project plan <span aria-hidden="true">↗</span></button>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-delay="160" data-project="variants">
+          <div class="project-topline">
+            <span class="project-status concept">Project concept</span>
+            <span>03</span>
+          </div>
+          <div class="project-art variant-art" aria-hidden="true">
+            <div class="chromosome c-one"></div>
+            <div class="chromosome c-two"></div>
+            <span class="variant-pin">A→G</span>
+          </div>
+          <div class="project-copy">
+            <p class="eyebrow">Genomics · VCF · Annotation</p>
+            <h3>Variant Annotation Notebook</h3>
+            <p>A documented notebook explaining genomic variants and summarising a small example VCF dataset.</p>
+            <button class="text-link project-open" type="button" aria-haspopup="dialog"
+              aria-controls="project-modal" disabled>View project plan <span aria-hidden="true">↗</span></button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="editorial-section section-cream" id="education">
+      <div class="section-heading reveal">
+        <span class="section-index">04</span>
+        <p class="eyebrow">Education</p>
+        <h2>Building the foundation for a career in <span>computational life science.</span></h2>
+      </div>
+
+      <div class="education-card reveal">
+        <div class="education-year">Present</div>
+        <div class="education-details">
+          <p class="eyebrow">Undergraduate degree</p>
+          <h3>B.Tech in Bioinformatics</h3>
+          <p>SASTRA Deemed University · Thanjavur, Tamil Nadu</p>
+          <div class="education-focus">
+            <span>Biology</span><span>Computation</span><span>Mathematics</span><span>Data interpretation</span>
+          </div>
+        </div>
+        <div class="education-symbol" aria-hidden="true">∬</div>
+      </div>
+
+      <div class="goal-strip reveal">
+        <div>
+          <span class="eyebrow">What I’m seeking</span>
+          <h3>An internship where learning meets meaningful biological data.</h3>
+        </div>
+        <a class="button button-outline" href="#contact">Start a conversation</a>
+      </div>
+    </section>
+
+    <section class="contact-finale" id="contact">
+      <div class="contact-panel reveal">
+        <div class="contact-copy">
+          <p class="eyebrow">Let’s connect</p>
+          <h2>Have a learning opportunity, project or idea?</h2>
+          <p>
+            I’m interested in bioinformatics and genomics internships, student collaborations,
+            mentorship and beginner-friendly research opportunities.
+          </p>
+        </div>
+
+        <form class="contact-form" id="contact-form">
+          <label>
+            <span>Your name</span>
+            <input type="text" id="sender-name" autocomplete="name" placeholder="Name" required>
+          </label>
+          <label>
+            <span>Your email</span>
+            <input type="email" id="sender-email" autocomplete="email" placeholder="you@example.com" required>
+          </label>
+          <label>
+            <span>Your message</span>
+            <textarea id="sender-message" rows="4" placeholder="Tell me about the opportunity or idea..." required></textarea>
+          </label>
+          <button class="button button-light" type="submit">Prepare email <span aria-hidden="true">↗</span></button>
+          <p class="form-note">Add Sreya’s real email in <code>script.js</code> before publishing.</p>
+        </form>
+      </div>
+
+      <footer class="site-footer">
+        <div>
+          <a class="brand" href="#home" aria-label="Sreya home">SREYA<span>.</span></a>
+          <p>Bioinformatics student · Future genomics analyst</p>
+        </div>
+        <div class="footer-links">
+          <a href="#" class="placeholder-link" data-platform="LinkedIn">LinkedIn</a>
+          <a href="https://github.com/sreyacv1" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="#home">Back to top <span aria-hidden="true">↑</span></a>
+        </div>
+        <p class="copyright">© <span id="year"></span> Sreya. Designed for growth.</p>
+      </footer>
+    </section>
+  </main>
+
+  <div class="modal" id="project-modal" role="dialog" aria-modal="true"
+    aria-labelledby="modal-title" aria-describedby="modal-summary" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card" tabindex="-1">
+      <button class="modal-close" data-close-modal type="button"
+        aria-label="Close project details">×</button>
+      <h2 id="modal-title"></h2>
+      <p id="modal-summary"></p>
+      <div class="modal-columns">
+        <div>
+          <h3>Build plan</h3>
+          <ul id="modal-steps"></ul>
+        </div>
+        <div>
+          <h3>Portfolio outcome</h3>
+          <ul id="modal-outcomes"></ul>
+        </div>
+      </div>
+      <p class="modal-note">Replace this concept card with a real repository, screenshots and findings after completion.</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script id="ascii-portrait-data" type="application/json">{"width":64,"height":52,"lines":["                                                                ","                                                                ","                                                                ","                                                                ","                                                                ","                                                                ","                                                                ","                                                                ","                                      ..::::::::.....           ","                                   ..::::::::::::::::::..       ","                                  .:::-::::.::::::::::::::.     ","                                 ::-===-----:.:..::-:--::::.    ","                                 :=++====+++=::::::-:=---::-.   ","                                .++++++++++=-::-::-::-------:   ","                              ..-==+++++++++=-...::.::::----:   ","                              ..-=:++=----=*##+:..::..--:---.   ","                               =+==+*+=:=::=*##*-....:--:---.   ","                              -+++**#*+=====+***=:....:::=-=-   ","                              ++++*#*++*+******+=:.....:====:   ","                             :++==+*+=++****#**+---..:.-====-.  ","                        .:.  .*=--=+==++******+=-==-...:-====.  ","                      :=***+==*=-==+==+++++**++=---:...:-----:  ","                    .=+*********++***++++***++=-..:......:-=--  ","                   .+**##******#*==+++++++===--......:.:::---=. ","                  .----=+*#****#+..:--------::.........:::-:-=: ","                .-:::::::-+**#*:.........................::--=+.","               .:::::::--::+#+. .........................:.::.--","              .:.:::::-------..................:::::....:-:::::.","             .:::::::------. ..............:::::::::::::..--::: ","            .:::::::::----:.............::....::::::::::----::--","           .:..:::::------....................::::::::::-===--==","          .::::::::------:...................:::::::::::-====---","         :::::::::::-----............ .......::::::------==-=-:-","        ::..::::::::----:...... ... .........:::::::-----====:.:","      .:...:::::::::::-:...................::::::::::-----===-..","    .::...:::::::::----:...................::::::::::----====-  "," ..:::.....:::::::-----...... ..........:::.::::::::------===-  ",":::::.....:::::::::---: ...  ..:...::::::::::::::::::-----===.  ","..:.......:::::::::---: . ...:......:::::::::::::::::----===-   ",".:.......:::::::::----. ........:.::.:::::::::::::::-----===:   ",":........:::::::::----.......:::::::::::::::::::::::-----=-=:   ",".........::::::::----:........:::::::::::::::::::::-----=---.   ","..........::::::::---......::::::::::::::::::::::------=-::     ","                                                                ","                                                                ","                                                                ","                                                                ","                                                                ","                                                                ","                                                                ","                                                                ","                                                                "]}</script>
+  <script src="script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# Local working and generated files
+.agents/
+.superpowers/
+tmp/
+WhatsApp Video 2026-07-10 at 16.26.13.mp4
+*.heic
+*.HEIC
+
+# Dependencies, logs, and operating-system files
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+
