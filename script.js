@@ -112,7 +112,7 @@ const projectData = {
       "Grounded biological rationale in UVA/visible light, >41°C heat, and PM2.5 oxidative-stress & barrier pathways."
     ],
     repoUrl: "",
-    image: "assets/images/cerave-moved-slide.png",
+    image: "assets/images/CeraVe_MOVED_OneSlide.png",
     imageAlt: "CeraVe MOVED one-slide product and sustainability concept for L'Oréal Sustainability Challenge 2026",
     note: "L'Oréal Sustainability Challenge 2026 · Team Entry (Option 02)."
   }
