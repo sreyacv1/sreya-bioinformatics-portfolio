@@ -38,19 +38,34 @@ const projectData = {
   kras: {
     title: "Cracking KRAS G12D — AI-Guided De Novo Inhibitor Design",
     summary:
-      "Boltzmann AI Hackathon 2026 (Small-Molecule Design track) targeting the KRAS G12D switch II pocket (PDB 7RPZ) using DiffDock, RDKit, and ChEMBL/SureChEMBL filtering.",
+      "Boltzmann AI Research Agent Hackathon 2026 (Mendel Agent · Small-Molecule Design track): designed novel non-covalent inhibitors for the KRAS G12D switch II pocket (PDB 7RPZ, 1.3 Å) benchmarked at every stage against the clinical inhibitor MRTX1133.",
     steps: [
-      "Generated and validated 46 de novo small molecules targeting the KRAS G12D switch II pocket — a challenging target with no covalent handle.",
-      "Carried MRTX1133 (first approved/benchmark non-covalent inhibitor) as a positive control through every docking and scoring stage.",
-      "Filtered candidates with Lipinski/Veber QSPR rules, ChEMBL/SureChEMBL scaffold novelty checks, and two independent DiffDock runs."
+      "Pocket validation (Binding_Site_Prediction): confirmed Pocket-1 switch II druggability at 0.4083 (~100× higher than distal pockets ≤ 0.0041) on PDB 7RPZ.",
+      "De novo generation (Structure_Based_Generator): produced 46 valid, unique molecules (0 invalid) with QED 0.63–0.94, MW ~310–400, and SA ~2.1–4.0; shortlisted 15 diverse candidates.",
+      "Reproducible docking & QSPR/novelty screen: ran two independent blind DiffDock runs carrying MRTX1133 as positive control (filtering 4 off-target binders), plus Lipinski/Veber QSPR and 2D Tanimoto checks vs ChEMBL."
     ],
     outcomes: [
-      "After excluding 4 off-target binders, 8 of 15 candidates outperformed MRTX1133's in-pocket pose confidence across two independent DiffDock runs.",
-      "All leads passed Lipinski's Rule of 5 at roughly half the molecular weight (QED up to 0.94 vs 0.32 for MRTX1133).",
-      "Maintained scaffold novelty against ChEMBL (Tanimoto similarity 0.43–0.67)."
+      "8 of 15 candidates beat MRTX1133's in-pocket pose confidence across both independent DiffDock runs (top lead KRAS-SII-042 scored −0.25 vs −1.56 for MRTX1133 with 14 switch II contacts).",
+      "All 8 in-pocket leads pass Lipinski's Rule of 5 at roughly half the molecular weight (MW 326–385, QED 0.86–0.93 vs MRTX1133 MW 601, QED 0.32).",
+      "Delivered a 3-lead portfolio — Binding (KRAS-SII-042, Tanimoto 0.43), Developability (KRAS-SII-001, QED 0.93), and Novelty (KRAS-SII-014, Tanimoto 0.55) — as computational candidates requiring synthesis & SPR/ITC validation."
     ],
+    scorecard: {
+      caption: "3-Lead Candidate Portfolio vs MRTX1133 Control (Boltzmann Mendel Agent)",
+      headers: ["Molecule", "DiffDock Conf.", "Contacts", "QED", "MW", "Rule of 5", "Tanimoto", "Role"],
+      rows: [
+        { cells: ["KRAS-SII-042", "-0.25 (best)", "14", "0.92", "350", "Pass", "0.43 (top)", "Binding lead"], kind: "lead" },
+        { cells: ["KRAS-SII-001", "-0.88", "11", "0.93", "326", "Pass", "0.67", "Developability"], kind: "lead" },
+        { cells: ["KRAS-SII-014", "-0.86", "9", "0.86", "385", "Pass", "0.55", "Novelty lead"], kind: "lead" },
+        { cells: ["MRTX1133 (ref)", "-1.56", "14", "0.32", "601", "Fail (MW)", "reference", "Positive control"], kind: "ref" }
+      ]
+    },
     repoUrl: "",
-    note: "Boltzmann AI Hackathon 2026 · Small-Molecule Design track."
+    image: "assets/images/kras-g12d-results.png",
+    imageAlt: "DiffDock confidence and QED drug-likeness comparison against MRTX1133",
+    imageLight: true,
+    deckUrl: "assets/images/KRAS_G12D_Hackathon.pptx",
+    certUrl: "assets/images/Sreya%20C%20V.pdf",
+    note: "Boltzmann AI Research Agent Hackathon 2026 · Certificate ID: BZ268001 · In silico prioritization."
   },
   rag: {
     title: "RAG-Based Document Q&A Assistant",
@@ -151,7 +166,7 @@ const ROLE_FIT_PILLARS = [
       "cheminformatics", "qsar", "qspr", "ligand", "pocket", "kras", "pymol", "structural", "pharma", "therapeutics"
     ],
     reason:
-      "Designed 46 de novo small molecules against the KRAS G12D switch II pocket (PDB 7RPZ) at the Boltzmann AI Hackathon using DiffDock and RDKit — carrying MRTX1133 as a positive control, with 8/15 candidates beating reference pose confidence and QED up to 0.94 vs 0.32.",
+      "Used the Boltzmann Mendel AI agent to design 46 de novo small molecules against the KRAS G12D switch II pocket (PDB 7RPZ, druggability 0.4083) with MRTX1133 as positive control — delivering a 3-lead portfolio (KRAS-SII-042, 001, 014) where 8/15 beat reference DiffDock confidence (−0.25 vs −1.56), QED reached 0.93 vs 0.32, and Tanimoto novelty held at 0.43–0.67 vs ChEMBL.",
     action: { type: "project", project: "kras", label: "Inspect KRAS G12D" }
   },
   {
@@ -276,7 +291,7 @@ function analyzeChatQuery(rawQuery) {
   const projectTriggers = [
     { key: "amp", words: ["antimicrobial", "amp", "peptide", "evolutionary", "esm-2", "ancestor"] },
     { key: "gastric", words: ["gastric", "cancer", "multi-omics", "caf", "microbiome", "wgcna"] },
-    { key: "kras", words: ["kras", "g12d", "inhibitor", "diffdock", "boltzmann", "drug design"] },
+    { key: "kras", words: ["kras", "g12d", "inhibitor", "diffdock", "boltzmann", "drug design", "certificate", "bz268001"] },
     { key: "rag", words: ["rag", "q&a", "document", "langchain", "ollama"] },
     { key: "nlp", words: ["sentiment", "fake news", "roberta", "vader", "distilbert", "nlp benchmark"] },
     { key: "products", words: ["unalone", "duogrow", "sih", "openai hackathon"] },
@@ -797,7 +812,10 @@ if (typeof document !== "undefined" && typeof window !== "undefined") {
     const summary = document.getElementById("modal-summary");
     const modalMedia = document.getElementById("modal-media");
     const modalImage = document.getElementById("modal-image");
+    const modalScorecard = document.getElementById("modal-scorecard");
     const repoLink = document.getElementById("modal-repo-link");
+    const deckLink = document.getElementById("modal-deck-link");
+    const certLink = document.getElementById("modal-cert-link");
     const modalNote = document.getElementById("modal-note");
 
     if (title) title.textContent = project.title;
@@ -806,11 +824,50 @@ if (typeof document !== "undefined" && typeof window !== "undefined") {
       if (project.image) {
         modalImage.src = project.image;
         modalImage.alt = project.imageAlt ?? project.title;
+        modalMedia.classList.toggle("is-light", Boolean(project.imageLight));
         modalMedia.hidden = false;
       } else {
         modalMedia.hidden = true;
+        modalMedia.classList.remove("is-light");
         modalImage.removeAttribute("src");
         modalImage.alt = "";
+      }
+    }
+    if (modalScorecard) {
+      if (project.scorecard) {
+        const heading = document.createElement("p");
+        heading.className = "modal-scorecard-title";
+        heading.textContent = project.scorecard.caption;
+
+        const table = document.createElement("table");
+        const thead = document.createElement("thead");
+        const headRow = document.createElement("tr");
+        for (const label of project.scorecard.headers) {
+          const th = document.createElement("th");
+          th.textContent = label;
+          headRow.appendChild(th);
+        }
+        thead.appendChild(headRow);
+        table.appendChild(thead);
+
+        const tbody = document.createElement("tbody");
+        for (const row of project.scorecard.rows) {
+          const tr = document.createElement("tr");
+          if (row.kind === "lead") tr.className = "row-lead";
+          if (row.kind === "ref") tr.className = "row-ref";
+          for (const val of row.cells) {
+            const td = document.createElement("td");
+            td.textContent = val;
+            tr.appendChild(td);
+          }
+          tbody.appendChild(tr);
+        }
+        table.appendChild(tbody);
+        modalScorecard.replaceChildren(heading, table);
+        modalScorecard.hidden = false;
+      } else {
+        modalScorecard.replaceChildren();
+        modalScorecard.hidden = true;
       }
     }
     replaceList("modal-steps", project.steps);
@@ -823,6 +880,24 @@ if (typeof document !== "undefined" && typeof window !== "undefined") {
       } else {
         repoLink.href = "#";
         repoLink.hidden = true;
+      }
+    }
+    if (deckLink) {
+      if (project.deckUrl) {
+        deckLink.href = project.deckUrl;
+        deckLink.hidden = false;
+      } else {
+        deckLink.href = "#";
+        deckLink.hidden = true;
+      }
+    }
+    if (certLink) {
+      if (project.certUrl) {
+        certLink.href = project.certUrl;
+        certLink.hidden = false;
+      } else {
+        certLink.href = "#";
+        certLink.hidden = true;
       }
     }
 

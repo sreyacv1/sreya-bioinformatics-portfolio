@@ -318,18 +318,19 @@
 
         <article class="project-card reveal" data-delay="160" data-project="kras">
           <div class="project-topline">
-            <span class="project-status verified">Boltzmann AI Hackathon 2026</span>
+            <span class="project-status verified">Boltzmann AI Hackathon 2026 · Cert BZ268001</span>
             <span>03</span>
           </div>
-          <div class="project-art variant-art" aria-hidden="true">
-            <div class="chromosome c-one"></div>
-            <div class="chromosome c-two"></div>
-            <span class="variant-pin">KRAS G12D</span>
+          <div class="project-art kras-art">
+            <img src="assets/images/kras-g12d-cover.png"
+              alt="DiffDock 3D pose of lead KRAS-SII-042 bound in the KRAS G12D switch II pocket"
+              loading="lazy">
+            <span class="variant-pin">KRAS-SII-042 · −0.25</span>
           </div>
           <div class="project-copy">
-            <p class="eyebrow">PDB 7RPZ · DiffDock · RDKit · ChEMBL · Lipinski QSPR</p>
+            <p class="eyebrow">Boltzmann Mendel Agent · PDB 7RPZ · DiffDock · RDKit · ChEMBL</p>
             <h3>Cracking KRAS G12D — AI-Guided De Novo Inhibitor Design</h3>
-            <p>Designed 46 valid de novo molecules against the KRAS G12D switch II pocket carrying MRTX1133 as a positive control; 8 of 15 candidates beat reference pose confidence across two DiffDock runs (QED up to 0.94 vs 0.32).</p>
+            <p>Designed 46 valid de novo inhibitors against KRAS G12D switch II (druggability 0.4083) carrying MRTX1133 as positive control. 8 of 15 beat MRTX1133 pose confidence across 2 DiffDock runs — yielding a 3-lead portfolio (KRAS-SII-042, 001, 014) with QED up to 0.94 and Tanimoto 0.43–0.67.</p>
             <button class="text-link project-open" type="button" aria-haspopup="dialog"
               aria-controls="project-modal" disabled>View case study <span aria-hidden="true">↗</span></button>
           </div>
@@ -505,6 +506,7 @@
       <div class="modal-media" id="modal-media" hidden>
         <img id="modal-image" alt="">
       </div>
+      <div class="modal-scorecard" id="modal-scorecard" hidden></div>
       <div class="modal-columns">
         <div>
           <h3>Methods &amp; pipeline</h3>
@@ -516,7 +518,11 @@
         </div>
       </div>
       <div class="modal-footer-actions">
-        <a class="button button-dark modal-repo-link" id="modal-repo-link" href="#" target="_blank" rel="noreferrer" hidden>View repository ↗</a>
+        <div class="modal-action-buttons">
+          <a class="button button-dark modal-repo-link" id="modal-repo-link" href="#" target="_blank" rel="noreferrer" hidden>View repository ↗</a>
+          <a class="button button-dark modal-deck-link" id="modal-deck-link" href="#" target="_blank" rel="noreferrer" hidden>Presentation Deck (.PPTX) ↗</a>
+          <a class="button button-outline modal-cert-link" id="modal-cert-link" href="#" target="_blank" rel="noreferrer" hidden>View Certificate (BZ268001) ↗</a>
+        </div>
         <p class="modal-note" id="modal-note"></p>
       </div>
     </div>
