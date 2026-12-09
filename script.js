@@ -97,6 +97,38 @@ const projectData = {
     ],
     repoUrl: "https://github.com/sreyacv1/Unalone",
     note: "Team & Product Projects · Smart India Hackathon & OpenAI Hackathon."
+  },
+  healthcred: {
+    title: "Explainable Detection of Health Misinformation in Web Pages",
+    summary:
+      "SASTRA B.Tech Bioinformatics research project: a multi-channel BiomedBERT architecture predicting web-page credibility with calibrated probabilities and human-readable HTML evidence reports.",
+    steps: [
+      "Built a reproducible data pipeline fetching Common Crawl WARC records for CLEF eHealth 2021 (SHA-256 verified) and parsing HTML into title, main text, and domain channels.",
+      "Trained a multi-channel model over frozen BiomedBERT chunk embeddings with hierarchical chunk attention, cross-channel attention fusion, and post-hoc probability calibration.",
+      "Evaluated with domain-grouped 5-fold cross-validation (preventing site leakage), KernelSHAP, and ERASER comprehensiveness & sufficiency faithfulness checks."
+    ],
+    outcomes: [
+      "Designed external cross-dataset transfer testing from CLEF eHealth 2021 to the MWRC corpus (180 reliable / 180 unreliable pages).",
+      "Generates self-contained HTML explainability reports showing calibrated P(credible), channel contributions, and highlighted evidence chunks."
+    ],
+    repoUrl: "",
+    note: "SASTRA Deemed University · Explainable Biomedical NLP Research."
+  },
+  loreal: {
+    title: "L'Oréal Sustainability Challenge 2026 — CeraVe MOVED",
+    summary:
+      "Team product & sustainability strategy for Option 02 ('Longevity and Future Aging for GenZ in the Era of Climate Change and Pollution'), designing climate-adaptive skin longevity for Indian Gen Z.",
+    steps: [
+      "Synthesised market, dermatological, and sustainability evidence (Mintel, Myntra, PMC PM2.5 meta-analysis, and L'Oréal 2025 packaging reports) into a crisp one-slide product pitch.",
+      "Designed a 2-step AM Prevent (ectoin, niacinamide 4%, Mexoryl 400 + iron oxides) / PM Reverse (ectoin, ceramides, bifida lysate, centella) regimen paired with a phone-scan Invisible Aging Score.",
+      "Built a circular packaging and India-first go-to-market plan (quick-commerce refills, mono-material PP tubes, and regional dermatology/student onboarding)."
+    ],
+    outcomes: [
+      "Targeted −70% packaging per user vs a 7–10 step routine, 50% recycled plastic at launch, and 0 single-use sachets (replaced by a refillable ₹149 travel mini-tube).",
+      "Grounded biological rationale in UVA/visible light, >41°C heat, and PM2.5 oxidative-stress & barrier pathways."
+    ],
+    repoUrl: "",
+    note: "L'Oréal Sustainability Challenge 2026 · Team Entry (Option 02)."
   }
 };
 
@@ -145,8 +177,19 @@ const ROLE_FIT_PILLARS = [
       "chatbot", "retrieval", "ollama", "vllm", "huggingface", "hugging face", "streamlit", "gen ai", "genai"
     ],
     reason:
-      "Shipped a LangChain + all-MiniLM-L6-v2 RAG Document Q&A assistant with inline [n] citations and Ollama/vLLM support, plus NLP benchmarks (tweet-tuned RoBERTa hitting 72% vs VADER 53% on 2,000 tweets, and TF-IDF/DistilBERT fake-news classification on 6,335 articles).",
+      "Shipped a LangChain + all-MiniLM-L6-v2 RAG Document Q&A assistant with inline [n] citations and Ollama/vLLM support, a multi-channel BiomedBERT explainable health-misinformation detector (CLEF eHealth 2021 + MWRC, KernelSHAP, ERASER faithfulness), and NLP benchmarks (RoBERTa 72% vs VADER 53% on 2,000 tweets; TF-IDF/DistilBERT on 6,335 articles).",
     action: { type: "project", project: "rag", label: "Inspect RAG & NLP" }
+  },
+  {
+    id: "productdesign",
+    label: "AI Product Design, Interactive Demos & Visual Storytelling",
+    keywords: [
+      "design", "designer", "demo", "storytelling", "visual", "creative", "interactive",
+      "ui", "ux", "prototype", "showcase", "claude", "higgsfield", "product design", "ai product"
+    ],
+    reason:
+      "Combines hands-on AI tooling with frontend product craft & visual storytelling — created the L'Oréal Sustainability Challenge 2026 (CeraVe MOVED) product/scientific concept deck, led DuoGrow (OpenAI Hackathon), built the voice-LLM frontend for Unalone (SIH), shipped live Streamlit AI demos (RAG Q&A & Sentiment Analyzer), and showcases interactive storytelling in this custom portfolio.",
+    action: { type: "project", project: "products", label: "Inspect AI Product Builds" }
   },
   {
     id: "software",
@@ -247,10 +290,12 @@ function analyzeChatQuery(rawQuery) {
   const projectTriggers = [
     { key: "amp", words: ["antimicrobial", "amp", "peptide", "evolutionary", "esm-2", "ancestor"] },
     { key: "gastric", words: ["gastric", "cancer", "multi-omics", "caf", "microbiome", "wgcna"] },
+    { key: "healthcred", words: ["misinformation", "health cred", "health_cred", "biomedbert", "clef", "mwrc", "eraser"] },
     { key: "kras", words: ["kras", "g12d", "inhibitor", "diffdock", "boltzmann", "drug design"] },
     { key: "rag", words: ["rag", "q&a", "document", "langchain", "ollama"] },
     { key: "nlp", words: ["sentiment", "fake news", "roberta", "vader", "distilbert", "nlp benchmark"] },
-    { key: "products", words: ["unalone", "duogrow", "sih", "openai hackathon"] }
+    { key: "products", words: ["unalone", "duogrow", "sih", "openai hackathon"] },
+    { key: "loreal", words: ["loreal", "l'oreal", "cerave", "moved", "sustainability"] }
   ];
 
   const wantsNavigation = /\b(go to|jump to|scroll|navigate|show|open|take me|view|visit|where is)\b/.test(lower);
