@@ -98,22 +98,6 @@ const projectData = {
     repoUrl: "https://github.com/sreyacv1/Unalone",
     note: "Team & Product Projects · Smart India Hackathon & OpenAI Hackathon."
   },
-  healthcred: {
-    title: "Explainable Detection of Health Misinformation in Web Pages",
-    summary:
-      "SASTRA B.Tech Bioinformatics research project: a multi-channel BiomedBERT architecture predicting web-page credibility with calibrated probabilities and human-readable HTML evidence reports.",
-    steps: [
-      "Built a reproducible data pipeline fetching Common Crawl WARC records for CLEF eHealth 2021 (SHA-256 verified) and parsing HTML into title, main text, and domain channels.",
-      "Trained a multi-channel model over frozen BiomedBERT chunk embeddings with hierarchical chunk attention, cross-channel attention fusion, and post-hoc probability calibration.",
-      "Evaluated with domain-grouped 5-fold cross-validation (preventing site leakage), KernelSHAP, and ERASER comprehensiveness & sufficiency faithfulness checks."
-    ],
-    outcomes: [
-      "Designed external cross-dataset transfer testing from CLEF eHealth 2021 to the MWRC corpus (180 reliable / 180 unreliable pages).",
-      "Generates self-contained HTML explainability reports showing calibrated P(credible), channel contributions, and highlighted evidence chunks."
-    ],
-    repoUrl: "",
-    note: "SASTRA Deemed University · Explainable Biomedical NLP Research."
-  },
   loreal: {
     title: "L'Oréal Sustainability Challenge 2026 — CeraVe MOVED",
     summary:
@@ -128,6 +112,8 @@ const projectData = {
       "Grounded biological rationale in UVA/visible light, >41°C heat, and PM2.5 oxidative-stress & barrier pathways."
     ],
     repoUrl: "",
+    image: "assets/images/cerave-moved-slide.png",
+    imageAlt: "CeraVe MOVED one-slide product and sustainability concept for L'Oréal Sustainability Challenge 2026",
     note: "L'Oréal Sustainability Challenge 2026 · Team Entry (Option 02)."
   }
 };
@@ -177,7 +163,7 @@ const ROLE_FIT_PILLARS = [
       "chatbot", "retrieval", "ollama", "vllm", "huggingface", "hugging face", "streamlit", "gen ai", "genai"
     ],
     reason:
-      "Shipped a LangChain + all-MiniLM-L6-v2 RAG Document Q&A assistant with inline [n] citations and Ollama/vLLM support, a multi-channel BiomedBERT explainable health-misinformation detector (CLEF eHealth 2021 + MWRC, KernelSHAP, ERASER faithfulness), and NLP benchmarks (RoBERTa 72% vs VADER 53% on 2,000 tweets; TF-IDF/DistilBERT on 6,335 articles).",
+      "Shipped a LangChain + all-MiniLM-L6-v2 RAG Document Q&A assistant with inline [n] citations and Ollama/vLLM support, plus NLP benchmarks (tweet-tuned RoBERTa hitting 72% vs VADER 53% on 2,000 tweets, and TF-IDF/DistilBERT fake-news classification on 6,335 articles).",
     action: { type: "project", project: "rag", label: "Inspect RAG & NLP" }
   },
   {
@@ -290,7 +276,6 @@ function analyzeChatQuery(rawQuery) {
   const projectTriggers = [
     { key: "amp", words: ["antimicrobial", "amp", "peptide", "evolutionary", "esm-2", "ancestor"] },
     { key: "gastric", words: ["gastric", "cancer", "multi-omics", "caf", "microbiome", "wgcna"] },
-    { key: "healthcred", words: ["misinformation", "health cred", "health_cred", "biomedbert", "clef", "mwrc", "eraser"] },
     { key: "kras", words: ["kras", "g12d", "inhibitor", "diffdock", "boltzmann", "drug design"] },
     { key: "rag", words: ["rag", "q&a", "document", "langchain", "ollama"] },
     { key: "nlp", words: ["sentiment", "fake news", "roberta", "vader", "distilbert", "nlp benchmark"] },
@@ -810,11 +795,24 @@ if (typeof document !== "undefined" && typeof window !== "undefined") {
     modalTrigger = trigger ?? document.activeElement;
     const title = document.getElementById("modal-title");
     const summary = document.getElementById("modal-summary");
+    const modalMedia = document.getElementById("modal-media");
+    const modalImage = document.getElementById("modal-image");
     const repoLink = document.getElementById("modal-repo-link");
     const modalNote = document.getElementById("modal-note");
 
     if (title) title.textContent = project.title;
     if (summary) summary.textContent = project.summary;
+    if (modalMedia && modalImage) {
+      if (project.image) {
+        modalImage.src = project.image;
+        modalImage.alt = project.imageAlt ?? project.title;
+        modalMedia.hidden = false;
+      } else {
+        modalMedia.hidden = true;
+        modalImage.removeAttribute("src");
+        modalImage.alt = "";
+      }
+    }
     replaceList("modal-steps", project.steps);
     replaceList("modal-outcomes", project.outcomes);
     if (modalNote) modalNote.textContent = project.note ?? "";

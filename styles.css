@@ -1755,6 +1755,20 @@ body.intro-active {
   color: #5e5854;
 }
 
+.modal-media {
+  margin-top: 1.5rem;
+  padding: 0.75rem;
+  border: 1px solid var(--line-dark);
+  border-radius: 4px;
+  background: #102f22;
+}
+
+.modal-media img {
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+}
+
 .modal-columns {
   margin-top: 2rem;
   padding-top: 2rem;
