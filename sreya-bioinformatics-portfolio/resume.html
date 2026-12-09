@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sreya C V | Resume — Bioinformatics &amp; Computational Biology</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --crimson: #d7192d;
+      --ink: #090909;
+      --paper: #f7f0e8;
+      --muted: #4b4642;
+      --line: rgba(9, 9, 9, 0.16);
+      --display: "Space Grotesk", sans-serif;
+      --body: "DM Sans", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 2rem 1rem 4rem;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: var(--body);
+      font-size: 14px;
+      line-height: 1.48;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .toolbar {
+      max-width: 860px;
+      margin: 0 auto 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: 0.65rem 1.05rem;
+      border: 1px solid var(--ink);
+      border-radius: 2px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      color: var(--ink);
+      background: transparent;
+      text-decoration: none;
+      font-family: var(--display);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      color: var(--paper);
+      background: var(--crimson);
+      border-color: var(--crimson);
+    }
+
+    .btn:hover {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+
+    .sheet {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: clamp(1.5rem, 4vw, 2.75rem);
+      background: #ffffff;
+      border: 1px solid var(--line);
+      box-shadow: 0 1.25rem 3.5rem rgba(9, 9, 9, 0.08);
+    }
+
+    header.resume-header {
+      padding-bottom: 0.9rem;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    h1 {
+      margin: 0;
+      font-family: var(--display);
+      font-size: 2rem;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+    }
+
+    .contact-line {
+      margin: 0.35rem 0 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 0.75rem;
+    }
+
+    .contact-line a {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .summary {
+      margin: 0.75rem 0 0;
+      font-size: 0.92rem;
+    }
+
+    section {
+      margin-top: 1.05rem;
+    }
+
+    h2 {
+      margin: 0 0 0.5rem;
+      padding-bottom: 0.25rem;
+      border-bottom: 1px solid var(--ink);
+      font-family: var(--display);
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--crimson);
+    }
+
+    .entry {
+      margin-bottom: 0.72rem;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.25rem 1rem;
+    }
+
+    .entry-title {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .entry-meta {
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .entry-meta a {
+      color: var(--crimson);
+      text-decoration: none;
+    }
+
+    .entry-meta a:hover {
+      text-decoration: underline;
+    }
+
+    .entry-stack {
+      margin: 0.12rem 0 0.28rem;
+      color: var(--muted);
+      font-size: 0.81rem;
+      font-style: italic;
+    }
+
+    ul {
+      margin: 0.25rem 0 0;
+      padding-left: 1.15rem;
+    }
+
+    li {
+      margin-bottom: 0.22rem;
+      font-size: 0.87rem;
+    }
+
+    p.compact {
+      margin: 0.2rem 0;
+      font-size: 0.87rem;
+    }
+
+    .footer-meta {
+      margin-top: 0.9rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--line);
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    @media print {
+      body {
+        padding: 0;
+        background: #ffffff;
+        font-size: 11.5px;
+        line-height: 1.38;
+      }
+
+      .toolbar {
+        display: none;
+      }
+
+      .sheet {
+        max-width: none;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+      }
+
+      h2 {
+        color: #000000;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a class="btn" href="index.html">← Back to Portfolio</a>
+    <div class="toolbar-actions">
+      <button class="btn btn-primary" type="button" onclick="window.print()">Download / Print PDF ↘</button>
+      <a class="btn" href="mailto:sreyacv636@gmail.com">Email Sreya</a>
+    </div>
+  </div>
+
+  <main class="sheet">
+    <header class="resume-header">
+      <h1>SREYA C V</h1>
+      <div class="contact-line">
+        <span>Malappuram, Kerala</span>
+        <span>|</span>
+        <a href="mailto:sreyacv636@gmail.com">sreyacv636@gmail.com</a>
+        <span>|</span>
+        <a href="tel:+919074122676">+91 90741 22676</a>
+        <span>|</span>
+        <a href="https://github.com/sreyacv1" target="_blank" rel="noreferrer">github.com/sreyacv1</a>
+        <span>|</span>
+        <a href="https://www.linkedin.com/in/sreya-cv-680617393/" target="_blank" rel="noreferrer">LinkedIn</a>
+      </div>
+      <p class="summary">
+        <strong>Summary:</strong> B.Tech Bioinformatics student (Class of 2027) who turns raw biological data into defensible, reproducible results. Built a deep-time antimicrobial-peptide discovery pipeline pairing ancestral protein reconstruction with a protein-language-model activity predictor, plus an end-to-end multi-omics cancer pipeline. Careful about data leakage, built-in controls and honest negative results, with analysis versioned so others can rerun it. Seeking a research or scientific-informatics role.
+      </p>
+    </header>
+
+    <section>
+      <h2>Education</h2>
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">B.Tech, Bioinformatics — SASTRA Deemed to be University, Thanjavur</span>
+          <span class="entry-meta">Expected 2027</span>
+        </div>
+        <p class="compact"><strong>Coursework:</strong> Genomics &amp; Proteomics, Molecular Biology, Biostatistics, Big Data, Data Structures &amp; Algorithms, Machine Learning, Deep Learning</p>
+        <p class="compact"><strong>Tools:</strong> Python · R · C/C++ · JavaScript · Linux/shell · Git · scikit-learn · PyTorch · Hugging Face Transformers · ESM-2 / ESMFold · MAFFT · IQ-TREE 2 · CD-HIT · NCBI BLAST · Clustal Omega · Galaxy · PyMOL · Streamlit · LangChain</p>
+      </div>
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">Class XII &amp; X — MES Central School, Tirur, Kerala</span>
+          <span class="entry-meta">78.4% (2021) | 89.4% (2019)</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Research Experience</h2>
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">Resurrecting Lost Antimicrobial Peptides from Deep Evolutionary Time</span>
+          <span class="entry-meta">Computational research · 2026</span>
+        </div>
+        <div class="entry-stack">Python | ESM-2 650M, ESMFold | MAFFT, IQ-TREE 2, ModelFinder, empirical-Bayes ASR | CD-HIT | AMPlify, APD3</div>
+        <ul>
+          <li>Reconstructed 84 ancestral vertebrate immune proteins (100–350 Mya) across 27 protein families and 291 orthologs using maximum-likelihood phylogenetics, then scored 1.39M peptide windows with an ESM-2 activity predictor to surface 1.13M peptides absent from every public database and 176 leads that survived the full filter-and-control cascade (all in silico; no wet-lab validation).</li>
+          <li>Prevented train/test leakage with homology-aware CD-HIT clustering (AUROC 0.946 versus an over-optimistic 0.998 on a random split) and a substitution-matched novelty null model; explicitly tested and falsified the motivating “deeper ancestors are richer in antimicrobials” hypothesis, framing the work as a validated computational resource plus honest negative results rather than a drug claim.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">Gastric Cancer Multi-Omics — Prognosis, CAF Programme &amp; Tumour Microbiome</span>
+          <span class="entry-meta"><a href="https://github.com/sreyacv1/GASTRIC-CANCER" target="_blank" rel="noreferrer">github.com/sreyacv1/GASTRIC-CANCER</a></span>
+        </div>
+        <div class="entry-stack">R 4.3 | TCGA-STAD, GTEx, 5 GEO cohorts, scRNA-seq, 16S microbiome, IEU OpenGWAS | LASSO-Cox, WGCNA, GSEA, immune deconvolution, Mendelian randomisation, drug repurposing</div>
+        <ul>
+          <li>Built a reproducible one-command R pipeline integrating host transcriptomics, tumour microbiome and human genetics; derived a 25-gene LASSO-Cox prognostic signature (nested CV, C-index 0.61) with multi-cohort external validation, plus a combined clinical + genomic model with external decision-curve analysis.</li>
+          <li>Identified a WGCNA cancer-associated-fibroblast module preserved across three independent cohorts (Z-summary 15.9–17.1) and localised it to fibroblasts in single-cell data; showed an apparent tumour-microbiome “dysbiosis” signal was a sequencing-batch artefact, and two-sample Mendelian randomisation returned an honest null.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Scientific Computing &amp; Drug Design</h2>
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">Cracking KRAS G12D — AI-Guided De Novo Inhibitor Design</span>
+          <span class="entry-meta">Boltzmann AI Hackathon 2026</span>
+        </div>
+        <div class="entry-stack">Small-Molecule Design track | PDB 7RPZ | DiffDock | RDKit | ChEMBL/SureChEMBL | Lipinski/Veber QSPR</div>
+        <ul>
+          <li>Designed 46 valid de novo molecules against the KRAS G12D switch II pocket — a target with no covalent handle and no approved non-covalent drug until MRTX1133 — carrying MRTX1133 as a positive control through every stage.</li>
+          <li>After excluding 4 off-target binders, 8 of 15 candidates beat the reference’s in-pocket pose confidence, reproduced across two independent DiffDock runs; all leads pass Lipinski’s Rule of 5 at roughly half the molecular weight (QED up to 0.94 vs 0.32) with novel scaffolds vs ChEMBL (Tanimoto 0.43–0.67).</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Machine Learning &amp; Software Projects</h2>
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">RAG-Based Document Q&amp;A Assistant</span>
+          <span class="entry-meta"><a href="https://github.com/sreyacv1/q-n-a-assistant" target="_blank" rel="noreferrer">github.com/sreyacv1/q-n-a-assistant</a></span>
+        </div>
+        <div class="entry-stack">Python | LangChain | sentence-transformers (all-MiniLM-L6-v2) | vector store | OpenAI-compatible LLM (Ollama / vLLM) | Streamlit</div>
+        <p class="compact">Built a retrieval-augmented generation pipeline that ingests PDF/text, chunks and embeds it, retrieves passages by semantic similarity and streams grounded answers with inline [n] citations and relevance-scored sources; provider-agnostic LLM layer for local or hosted inference.</p>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">Sentiment Analyzer — Transformer vs Rule-Based Benchmark</span>
+          <span class="entry-meta">Python · ML / NLP</span>
+        </div>
+        <div class="entry-stack">Python | Hugging Face Transformers (RoBERTa) | VADER | Streamlit | GPU batching</div>
+        <p class="compact">Built a Streamlit app that classifies text sentiment with a tweet-tuned RoBERTa transformer and a rule-based VADER fallback; RoBERTa reached 72% three-class accuracy against VADER’s 53% on a 2,000-tweet benchmark, with batched GPU inference for DataFrames.</p>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">Fake News Detector — Interpretable Text Classification</span>
+          <span class="entry-meta">Python · ML / NLP</span>
+        </div>
+        <div class="entry-stack">Python | scikit-learn (TF-IDF + Logistic Regression) | DistilBERT fine-tune</div>
+        <p class="compact">Trained a TF-IDF + logistic-regression classifier on 6,335 labelled articles with stratified splits, surfaced the top FAKE/REAL signal words for interpretability, and added an optional fine-tuned DistilBERT comparison on GPU.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Team &amp; Product Projects</h2>
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">Unalone — AI-Powered Emotional Wellness Companion</span>
+          <span class="entry-meta">Smart India Hackathon · <a href="https://github.com/sreyacv1/Unalone" target="_blank" rel="noreferrer">github.com/sreyacv1/Unalone</a></span>
+        </div>
+        <p class="compact"><em>JavaScript · Node.js · LLM chatbot with voice.</em> Built the frontend of a self-help web app — mood-adaptive chatbot, anonymous peer connect and one-click personalised actions; cleared internal college selection.</p>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">DuoGrow — AI Accountability OS for Two</span>
+          <span class="entry-meta">OpenAI Hackathon · <a href="https://github.com/SaiK1105/duogrow" target="_blank" rel="noreferrer">github.com/SaiK1105/duogrow</a></span>
+        </div>
+        <p class="compact"><em>TypeScript · “AI in Daily Life” track.</em> Team lead — owned the concept, split the work and drove an app pairing two users for shared lifestyle-growth goals to a working hackathon build.</p>
+      </div>
+    </section>
+
+    <div class="footer-meta">
+      <strong>Languages:</strong> English (fluent) · Malayalam (native) · Tamil · Hindi &nbsp;|&nbsp;
+      <strong>Location:</strong> Open to relocation across India
+    </div>
+  </main>
+</body>
+</html>

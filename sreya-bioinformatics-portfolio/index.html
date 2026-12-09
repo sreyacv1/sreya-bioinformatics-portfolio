@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sreya C V's bioinformatics, multi-omics, and AI drug-design portfolio.">
+  <meta name="theme-color" content="#d7192d">
+  <title>Sreya C V | Bioinformatics &amp; Computational Biology</title>
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const queryMotion = new URLSearchParams(location.search).get("motion");
+      const isMotionChoice = value => value === "on" || value === "off";
+      let savedMotion = null;
+
+      try {
+        savedMotion = localStorage.getItem("portfolio-motion");
+        if (isMotionChoice(queryMotion)) {
+          localStorage.setItem("portfolio-motion", queryMotion);
+          savedMotion = queryMotion;
+        }
+      } catch {
+        savedMotion = null;
+      }
+
+      const motion = isMotionChoice(queryMotion)
+        ? queryMotion
+        : (isMotionChoice(savedMotion) ? savedMotion : "on");
+
+      root.classList.add("intro-pending");
+      if (motion === "on") {
+        root.classList.add("motion-override");
+      } else {
+        root.classList.add("motion-reduce");
+      }
+      window.setTimeout(function () {
+        root.classList.remove("intro-pending");
+      }, 2300);
+    }());
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="site-intro" id="intro" aria-hidden="true">
+    <div class="intro-panel intro-panel-top"></div>
+    <div class="intro-panel intro-panel-bottom"></div>
+    <div class="intro-content">
+      <p class="intro-kicker">BIOINFORMATICS / PORTFOLIO</p>
+      <div class="ascii-frame">
+        <img class="intro-real-portrait" src="assets/images/sreya-hero.png" alt="" width="1200" height="1600">
+        <pre class="ascii-portrait" id="ascii-portrait"></pre>
+        <div class="intro-scanline"></div>
+      </div>
+      <strong class="intro-brand">SREYA<span>.</span></strong>
+      <div class="intro-progress"><span></span></div>
+    </div>
+  </div>
+
+  <div class="pointer-ring" id="pointer-ring" aria-hidden="true">
+    <span class="pointer-label" id="pointer-label"></span>
+  </div>
+  <div class="pointer-dot" id="pointer-dot" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Sreya home">SREYA<span>.</span></a>
+    <nav class="desktop-nav" aria-label="Primary navigation">
+      <a href="#about">About</a>
+      <a href="#learning">Toolkit</a>
+      <a href="#projects">Research</a>
+      <a href="#education">Education</a>
+      <a href="resume.html">Resume</a>
+    </nav>
+    <a class="header-cta" href="#contact">Let's connect</a>
+    <button class="menu-button" id="menu-button" type="button" aria-label="Open menu"
+      aria-controls="mobile-menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation"
+    aria-hidden="true" hidden>
+    <a href="#about">About</a>
+    <a href="#learning">Toolkit</a>
+    <a href="#projects">Research</a>
+    <a href="#education">Education</a>
+    <a href="resume.html">Resume</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span class="status-dot"></span> Open to research &amp; scientific-informatics roles</p>
+        <p class="hero-intro">Hi, I'm Sreya C V.</p>
+        <p class="hero-role">Working across <span class="typed-text"
+            data-words='["Bioinformatics","Multi-Omics & AI","Protein Language Models","De Novo Drug Design"]'>Bioinformatics</span></p>
+        <h1>I decode <span>biological data</span></h1>
+        <p class="hero-summary">B.Tech Bioinformatics student (Class of 2027) turning raw biological data
+          into defensible, reproducible results — from deep-time peptide discovery and multi-omics
+          cancer pipelines to AI-guided drug design.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#projects">Explore my work <span aria-hidden="true">↘</span></a>
+          <a class="button button-hero-resume" href="resume.html">View resume <span aria-hidden="true">↗</span></a>
+          <a class="text-action" href="#contact">Let's connect</a>
+          <a class="text-action motion-control" href="?motion=off">Reduce motion</a>
+        </div>
+      </div>
+      <div class="hero-media reveal" data-delay="120">
+        <picture class="hero-portrait">
+          <source type="image/webp" srcset="assets/images/sreya-hero.webp">
+          <img src="assets/images/sreya-hero.png"
+            alt="Portrait of Sreya, a bioinformatics student"
+            width="1200" height="1600" fetchpriority="high">
+        </picture>
+        <div class="hero-annotations" aria-hidden="true">
+          <span class="data-label label-genomics">GENOMICS</span>
+          <span class="data-label label-data">ESM-2 / R 4.3</span>
+          <span class="data-label label-discovery">DISCOVERY</span>
+          <div class="sequence-orbit">ATG · CGT · GCA · TAA</div>
+        </div>
+      </div>
+      <div class="hero-meta">
+        <p><span>Based in</span>Malappuram, Kerala · Open to relocate</p>
+        <p><span>Studying at</span>SASTRA Deemed University · 2027</p>
+        <p><span>Focus</span>Bioinformatics · Multi-Omics · AI</p>
+      </div>
+    </section>
+
+    <section class="identity-band" aria-labelledby="identity-heading">
+      <div class="identity-word" aria-hidden="true">BIOINFORMATICS</div>
+      <div class="identity-statement reveal">
+        <p class="eyebrow">Where biology meets computation</p>
+        <h2 id="identity-heading">Biology gives me the questions. Data gives me a way to investigate them.</h2>
+      </div>
+      <div class="marquee" aria-label="Areas of interest">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <span>GENOMICS</span><i></i><span>PROTEIN LANGUAGE MODELS</span><i></i><span>MULTI-OMICS</span><i></i><span>DE NOVO DRUG DESIGN</span><i></i><span>REPRODUCIBLE SCIENCE</span><i></i>
+          </div>
+          <div class="marquee-group" aria-hidden="true">
+            <span>GENOMICS</span><i></i><span>PROTEIN LANGUAGE MODELS</span><i></i><span>MULTI-OMICS</span><i></i><span>DE NOVO DRUG DESIGN</span><i></i><span>REPRODUCIBLE SCIENCE</span><i></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section" id="about">
+      <div class="section-heading reveal">
+        <span class="section-index">01</span>
+        <p class="eyebrow">About me</p>
+        <h2>Defensible science at the intersection of <span>biology and AI.</span></h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-copy reveal">
+          <p class="large-copy">
+            I’m a B.Tech Bioinformatics student (Class of 2027) focused on turning raw biological
+            and clinical datasets into defensible, reproducible computational findings.
+          </p>
+          <p>
+            My work pairs evolutionary biology and multi-omics with modern machine learning — from
+            reconstructing 84 ancestral vertebrate immune proteins and scoring 1.39M peptide windows
+            with ESM-2, to building a one-command R cancer multi-omics pipeline and designing de novo
+            KRAS G12D inhibitors with DiffDock and RDKit.
+          </p>
+          <p>
+            I care deeply about data leakage prevention, built-in positive and null controls, and
+            reporting honest negative results. Every analysis I build is versioned so other
+            researchers can inspect and rerun it.
+          </p>
+        </div>
+
+        <div class="principles reveal" data-delay="100">
+          <article class="principle-card">
+            <span>01</span>
+            <h3>Guard against leakage</h3>
+            <p>Use homology-aware splits, nested cross-validation, and matched null models before trusting high scores.</p>
+          </article>
+          <article class="principle-card">
+            <span>02</span>
+            <h3>Value honest negatives</h3>
+            <p>Falsify motivating hypotheses when controls reveal batch artefacts or null causal effects.</p>
+          </article>
+          <article class="principle-card">
+            <span>03</span>
+            <h3>Reproducible by design</h3>
+            <p>Version pipelines, document controls, and package workflows so anyone can rerun the work.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section section-dark" id="learning">
+      <div class="section-heading reveal">
+        <span class="section-index">02</span>
+        <p class="eyebrow">Technical toolkit</p>
+        <h2>Methods &amp; tools for <span>computational discovery.</span></h2>
+        <p class="section-note">Applied across evolutionary genomics, multi-omics oncology, drug design, and NLP systems.</p>
+      </div>
+
+      <div class="skills-layout">
+        <div class="skill-map reveal">
+          <article class="skill-group">
+            <div class="skill-icon" aria-hidden="true">&lt;/&gt;</div>
+            <div>
+              <p class="skill-kicker">Languages &amp; AI frameworks</p>
+              <h3>Programming, ML &amp; LLM systems</h3>
+              <div class="tag-list">
+                <span>Python</span><span>R</span><span>C/C++</span><span>JavaScript</span><span>TypeScript</span><span>Linux/shell</span><span>Git</span><span>PyTorch</span><span>scikit-learn</span><span>Hugging Face</span><span>LangChain</span><span>Streamlit</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="skill-group">
+            <div class="skill-icon" aria-hidden="true">AT</div>
+            <div>
+              <p class="skill-kicker">Sequence, structure &amp; docking</p>
+              <h3>Genomics, phylogenetics &amp; drug design</h3>
+              <div class="tag-list">
+                <span>ESM-2 / ESMFold</span><span>MAFFT</span><span>IQ-TREE 2</span><span>CD-HIT</span><span>NCBI BLAST</span><span>Clustal Omega</span><span>Galaxy</span><span>DiffDock</span><span>RDKit</span><span>PyMOL</span><span>ChEMBL</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="skill-group">
+            <div class="skill-icon" aria-hidden="true">∿</div>
+            <div>
+              <p class="skill-kicker">Statistical &amp; translational pipelines</p>
+              <h3>Multi-omics &amp; biostatistics</h3>
+              <div class="tag-list">
+                <span>LASSO-Cox</span><span>WGCNA</span><span>GSEA</span><span>scRNA-seq</span><span>16S Microbiome</span><span>Mendelian Randomisation</span><span>Biostatistics</span><span>TCGA-STAD / GEO</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="roadmap-card reveal" data-delay="120">
+          <div class="roadmap-header">
+            <span>Research &amp; engineering rigour</span>
+            <span class="live-badge">Verified</span>
+          </div>
+          <ol class="roadmap-list">
+            <li class="active">
+              <span class="roadmap-number">01</span>
+              <div><strong>Homology-aware validation</strong><p>CD-HIT clustering prevented sequence leakage (AUROC 0.946 vs 0.998 random split).</p></div>
+            </li>
+            <li>
+              <span class="roadmap-number">02</span>
+              <div><strong>Multi-cohort reproducibility</strong><p>One-command R pipelines across TCGA-STAD, GTEx, 5 GEO cohorts, scRNA-seq &amp; GWAS.</p></div>
+            </li>
+            <li>
+              <span class="roadmap-number">03</span>
+              <div><strong>Positive &amp; null controls</strong><p>Carried MRTX1133 across every docking stage and exposed batch artefacts in microbiome signals.</p></div>
+            </li>
+            <li>
+              <span class="roadmap-number">04</span>
+              <div><strong>Production &amp; hackathon shipping</strong><p>RAG citation assistants, NLP benchmarks, and team-led AI web builds.</p></div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section" id="projects">
+      <div class="section-heading reveal">
+        <span class="section-index">03</span>
+        <p class="eyebrow">Research &amp; projects</p>
+        <h2>Pipelines, benchmarks &amp; <span>scientific software.</span></h2>
+        <p class="section-note">In silico research, multi-omics oncology, de novo small-molecule design, and ML/LLM builds.</p>
+        <noscript><p class="no-script-note">Project case-study dialogs require JavaScript; project summaries remain available below.</p></noscript>
+      </div>
+
+      <div class="project-grid">
+        <article class="project-card project-featured reveal" data-project="amp">
+          <div class="project-topline">
+            <span class="project-status verified">Computational research · 2026</span>
+            <span>01</span>
+          </div>
+          <div class="project-art sequence-art" aria-hidden="true">
+            <div class="sequence-code">
+              <span>84 ANCESTORS · 350 MYA</span>
+              <span>1.39M PEPTIDE WINDOWS</span>
+              <span>ESM-2 650M · AUROC 0.946</span>
+              <span>176 VALIDATED LEADS</span>
+            </div>
+            <div class="scan-line"></div>
+          </div>
+          <div class="project-copy">
+            <p class="eyebrow">Python · ESM-2 650M · ESMFold · IQ-TREE 2 · CD-HIT</p>
+            <h3>Resurrecting Lost Antimicrobial Peptides from Deep Evolutionary Time</h3>
+            <p>Reconstructed 84 ancestral vertebrate immune proteins (100–350 Mya) across 27 protein families and 291 orthologs, scored 1.39M windows with ESM-2 to surface 1.13M novel peptides and 176 leads — paired with homology-aware splits and honest negative-result framing.</p>
+            <button class="text-link project-open" type="button" aria-haspopup="dialog"
+              aria-controls="project-modal" disabled>View case study <span aria-hidden="true">↗</span></button>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-delay="80" data-project="gastric">
+          <div class="project-topline">
+            <span class="project-status verified">Multi-Omics · GitHub</span>
+            <span>02</span>
+          </div>
+          <div class="project-art chart-art" aria-hidden="true">
+            <div class="chart-bars">
+              <span style="--h:42%"></span><span style="--h:76%"></span><span style="--h:58%"></span><span style="--h:91%"></span><span style="--h:68%"></span><span style="--h:49%"></span><span style="--h:82%"></span>
+            </div>
+          </div>
+          <div class="project-copy">
+            <p class="eyebrow">R 4.3 · TCGA-STAD · scRNA-seq · WGCNA · LASSO-Cox</p>
+            <h3>Gastric Cancer Multi-Omics — Prognosis, CAF Programme &amp; Tumour Microbiome</h3>
+            <p>One-command R pipeline integrating host transcriptomics, tumour microbiome and human genetics; derived a 25-gene LASSO-Cox signature (C-index 0.61), localized a preserved CAF module (Z-summary 15.9–17.1) in single-cell data, and exposed a microbiome batch artefact.</p>
+            <button class="text-link project-open" type="button" aria-haspopup="dialog"
+              aria-controls="project-modal" disabled>View case study <span aria-hidden="true">↗</span></button>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-delay="160" data-project="kras">
+          <div class="project-topline">
+            <span class="project-status verified">Boltzmann AI Hackathon 2026</span>
+            <span>03</span>
+          </div>
+          <div class="project-art variant-art" aria-hidden="true">
+            <div class="chromosome c-one"></div>
+            <div class="chromosome c-two"></div>
+            <span class="variant-pin">KRAS G12D</span>
+          </div>
+          <div class="project-copy">
+            <p class="eyebrow">PDB 7RPZ · DiffDock · RDKit · ChEMBL · Lipinski QSPR</p>
+            <h3>Cracking KRAS G12D — AI-Guided De Novo Inhibitor Design</h3>
+            <p>Designed 46 valid de novo molecules against the KRAS G12D switch II pocket carrying MRTX1133 as a positive control; 8 of 15 candidates beat reference pose confidence across two DiffDock runs (QED up to 0.94 vs 0.32).</p>
+            <button class="text-link project-open" type="button" aria-haspopup="dialog"
+              aria-controls="project-modal" disabled>View case study <span aria-hidden="true">↗</span></button>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-delay="80" data-project="rag">
+          <div class="project-topline">
+            <span class="project-status verified">ML / LLM Systems · GitHub</span>
+            <span>04</span>
+          </div>
+          <div class="project-art sequence-art" aria-hidden="true">
+            <div class="sequence-code">
+              <span>PDF / TEXT CHUNKING</span>
+              <span>ALL-MINILM-L6-V2</span>
+              <span>INLINE [n] CITATIONS</span>
+              <span>OLLAMA · VLLM · STREAM</span>
+            </div>
+          </div>
+          <div class="project-copy">
+            <p class="eyebrow">Python · LangChain · sentence-transformers · Streamlit</p>
+            <h3>RAG-Based Document Q&amp;A Assistant</h3>
+            <p>Retrieval-augmented generation pipeline ingesting PDF/text documents with semantic vector retrieval, relevance-scored sources, inline [n] citations, and a provider-agnostic LLM layer for Ollama, vLLM, or hosted inference.</p>
+            <button class="text-link project-open" type="button" aria-haspopup="dialog"
+              aria-controls="project-modal" disabled>View case study <span aria-hidden="true">↗</span></button>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-delay="120" data-project="nlp">
+          <div class="project-topline">
+            <span class="project-status verified">ML / NLP Benchmarks</span>
+            <span>05</span>
+          </div>
+          <div class="project-art chart-art" aria-hidden="true">
+            <div class="chart-bars">
+              <span style="--h:53%"></span><span style="--h:72%"></span><span style="--h:64%"></span><span style="--h:86%"></span><span style="--h:74%"></span><span style="--h:59%"></span><span style="--h:80%"></span>
+            </div>
+          </div>
+          <div class="project-copy">
+            <p class="eyebrow">PyTorch · RoBERTa · VADER · DistilBERT · scikit-learn</p>
+            <h3>NLP Benchmarks — Sentiment &amp; Interpretable Fake News Detection</h3>
+            <p>Compared tweet-tuned RoBERTa against VADER (72% vs 53% 3-class accuracy on 2,000 tweets with GPU batching) alongside an interpretable TF-IDF + Logistic Regression &amp; DistilBERT classifier on 6,335 labelled articles.</p>
+            <button class="text-link project-open" type="button" aria-haspopup="dialog"
+              aria-controls="project-modal" disabled>View case study <span aria-hidden="true">↗</span></button>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-delay="160" data-project="products">
+          <div class="project-topline">
+            <span class="project-status verified">SIH &amp; OpenAI Hackathon · Team Lead</span>
+            <span>06</span>
+          </div>
+          <div class="project-art variant-art" aria-hidden="true">
+            <div class="chromosome c-one"></div>
+            <div class="chromosome c-two"></div>
+            <span class="variant-pin">AI APPS</span>
+          </div>
+          <div class="project-copy">
+            <p class="eyebrow">JavaScript · TypeScript · Node.js · Voice LLM</p>
+            <h3>Unalone &amp; DuoGrow — AI Wellness &amp; Accountability Builds</h3>
+            <p>Built the frontend of Unalone (mood-adaptive voice chatbot &amp; peer connect; cleared Smart India Hackathon college selection) and led a team to ship DuoGrow, a TypeScript accountability app for the OpenAI Hackathon.</p>
+            <button class="text-link project-open" type="button" aria-haspopup="dialog"
+              aria-controls="project-modal" disabled>View case study <span aria-hidden="true">↗</span></button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="editorial-section section-cream" id="education">
+      <div class="section-heading reveal">
+        <span class="section-index">04</span>
+        <p class="eyebrow">Education</p>
+        <h2>Training across <span>molecular biology, statistics &amp; AI.</span></h2>
+      </div>
+
+      <div class="education-card reveal">
+        <div class="education-year">Expected 2027</div>
+        <div class="education-details">
+          <p class="eyebrow">Undergraduate degree</p>
+          <h3>B.Tech in Bioinformatics</h3>
+          <p>SASTRA Deemed University · Thanjavur, Tamil Nadu &nbsp;|&nbsp; MES Central School, Tirur (Class XII 78.4% · Class X 89.4%)</p>
+          <div class="education-focus">
+            <span>Genomics &amp; Proteomics</span><span>Molecular Biology</span><span>Biostatistics</span><span>Big Data</span><span>Data Structures &amp; Algorithms</span><span>Machine Learning</span><span>Deep Learning</span>
+          </div>
+        </div>
+        <div class="education-symbol" aria-hidden="true">∬</div>
+      </div>
+
+      <div class="goal-strip reveal">
+        <div>
+          <span class="eyebrow">What I’m seeking</span>
+          <h3>A research or scientific-informatics role turning complex biological data into reproducible results.</h3>
+        </div>
+        <div class="goal-actions">
+          <a class="button button-outline" href="resume.html">View resume ↗</a>
+          <a class="button button-dark" href="#contact">Start a conversation</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-finale" id="contact">
+      <div class="contact-panel reveal">
+        <div class="contact-copy">
+          <p class="eyebrow">Let’s connect</p>
+          <h2>Have a research role, internship or project?</h2>
+          <p>
+            Seeking research, bioinformatics, multi-omics, and scientific-informatics roles or
+            internships. Fluent in English, Malayalam, Tamil &amp; Hindi — open to relocation across India.
+          </p>
+        </div>
+
+        <form class="contact-form" id="contact-form">
+          <label>
+            <span>Your name</span>
+            <input type="text" id="sender-name" autocomplete="name" placeholder="Name" required>
+          </label>
+          <label>
+            <span>Your email</span>
+            <input type="email" id="sender-email" autocomplete="email" placeholder="you@example.com" required>
+          </label>
+          <label>
+            <span>Your message</span>
+            <textarea id="sender-message" rows="4" placeholder="Tell me about the role, lab or project..." required></textarea>
+          </label>
+          <button class="button button-light" type="submit">Prepare email <span aria-hidden="true">↗</span></button>
+          <p class="form-note">Direct: <a href="mailto:sreyacv636@gmail.com"><code>sreyacv636@gmail.com</code></a> · +91 90741 22676 · <a href="https://www.linkedin.com/in/sreya-cv-680617393/" target="_blank" rel="noreferrer"><code>LinkedIn</code></a> · <a href="resume.html"><code>Open Resume</code></a></p>
+        </form>
+      </div>
+
+      <footer class="site-footer">
+        <div>
+          <a class="brand" href="#home" aria-label="Sreya home">SREYA<span>.</span></a>
+          <p>B.Tech Bioinformatics (Class of 2027) · Malappuram, Kerala · Open to relocation across India</p>
+        </div>
+        <div class="footer-links">
+          <a href="resume.html">Resume</a>
+          <a href="mailto:sreyacv636@gmail.com">Email</a>
+          <a href="https://www.linkedin.com/in/sreya-cv-680617393/" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href="https://github.com/sreyacv1" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="#home">Back to top <span aria-hidden="true">↑</span></a>
+        </div>
+        <p class="copyright">© <span id="year"></span> Sreya C V. Bioinformatics &amp; Computational Biology.</p>
+      </footer>
+    </section>
+  </main>
+
+  <div class="modal" id="project-modal" role="dialog" aria-modal="true"
+    aria-labelledby="modal-title" aria-describedby="modal-summary" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card" tabindex="-1">
+      <button class="modal-close" data-close-modal type="button"
+        aria-label="Close project details">×</button>
+      <h2 id="modal-title"></h2>
+      <p id="modal-summary"></p>
+      <div class="modal-columns">
+        <div>
+          <h3>Methods &amp; pipeline</h3>
+          <ul id="modal-steps"></ul>
+        </div>
+        <div>
+          <h3>Results &amp; validation</h3>
+          <ul id="modal-outcomes"></ul>
+        </div>
+      </div>
+      <div class="modal-footer-actions">
+        <a class="button button-dark modal-repo-link" id="modal-repo-link" href="#" target="_blank" rel="noreferrer" hidden>View repository ↗</a>
+        <p class="modal-note" id="modal-note"></p>
+      </div>
+    </div>
+  </div>
+
+  <aside class="portfolio-chat" id="portfolio-chat" aria-label="Portfolio navigation and role-fit assistant">
+    <div class="chat-panel" id="chat-panel" role="dialog" aria-label="Ask Sreya's Portfolio Assistant" hidden>
+      <header class="chat-header">
+        <div>
+          <p class="chat-kicker">AI PORTFOLIO GUIDE</p>
+          <strong>Navigate &amp; Role-Fit Check</strong>
+        </div>
+        <button class="chat-close" id="chat-close" type="button" aria-label="Close assistant">×</button>
+      </header>
+
+      <div class="chat-quick-bar" aria-label="Quick prompts">
+        <button class="chat-chip" type="button" data-chat-prompt="Why is Sreya a good fit for a Bioinformatics / Computational Biology role?">Bioinformatics fit</button>
+        <button class="chat-chip" type="button" data-chat-prompt="Why is Sreya a good fit for an AI / ML or RAG Engineer role?">AI / ML fit</button>
+        <button class="chat-chip" type="button" data-chat-prompt="Why is Sreya a good fit for a Drug Discovery / Cheminformatics role?">Drug Design fit</button>
+        <button class="chat-chip" type="button" data-chat-prompt="Go to projects">Projects</button>
+        <button class="chat-chip" type="button" data-chat-prompt="Open resume">Resume</button>
+      </div>
+
+      <div class="chat-messages" id="chat-messages" aria-live="polite"></div>
+
+      <form class="chat-form" id="chat-form">
+        <input type="text" id="chat-input" placeholder="Ask to navigate or paste any role / JD..." autocomplete="off" required>
+        <button class="chat-send" type="submit" aria-label="Send message">Send</button>
+      </form>
+    </div>
+
+    <button class="chat-toggle" id="chat-toggle" type="button" aria-controls="chat-panel" aria-expanded="false">
+      <span class="chat-toggle-dot" aria-hidden="true"></span>
+      <span>Role Fit &amp; Guide</span>
+    </button>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script id="ascii-portrait-data" type="application/json">{"width":64,"height":52,"lines":["                                                                ","                                                                ","                                                                ","                                                                ","                                                                ","                                                                ","                                                                ","                                                                ","                                      ..::::::::.....           ","                                   ..::::::::::::::::::..       ","                                  .:::-::::.::::::::::::::.     ","                                 ::-===-----:.:..::-:--::::.    ","                                 :=++====+++=::::::-:=---::-.   ","                                .++++++++++=-::-::-::-------:   ","                              ..-==+++++++++=-...::.::::----:   ","                              ..-=:++=----=*##+:..::..--:---.   ","                               =+==+*+=:=::=*##*-....:--:---.   ","                              -+++**#*+=====+***=:....:::=-=-   ","                              ++++*#*++*+******+=:.....:====:   ","                             :++==+*+=++****#**+---..:.-====-.  ","                        .:.  .*=--=+==++******+=-==-...:-====.  ","                      :=***+==*=-==+==+++++**++=---:...:-----:  ","                    .=+*********++***++++***++=-..:......:-=--  ","                   .+**##******#*==+++++++===--......:.:::---=. ","                  .----=+*#****#+..:--------::.........:::-:-=: ","                .-:::::::-+**#*:.........................::--=+.","               .:::::::--::+#+. .........................:.::.--","              .:.:::::-------..................:::::....:-:::::.","             .:::::::------. ..............:::::::::::::..--::: ","            .:::::::::----:.............::....::::::::::----::--","           .:..:::::------....................::::::::::-===--==","          .::::::::------:...................:::::::::::-====---","         :::::::::::-----............ .......::::::------==-=-:-","        ::..::::::::----:...... ... .........:::::::-----====:.:","      .:...:::::::::::-:...................::::::::::-----===-..","    .::...:::::::::----:...................::::::::::----====-  "," ..:::.....:::::::-----...... ..........:::.::::::::------===-  ",":::::.....:::::::::---: ...  ..:...::::::::::::::::::-----===.  ","..:.......:::::::::---: . ...:......:::::::::::::::::----===-   ",".:.......:::::::::----. ........:.::.:::::::::::::::-----===:   ",":........:::::::::----.......:::::::::::::::::::::::-----=-=:   ",".........::::::::----:........:::::::::::::::::::::-----=---.   ","..........::::::::---......::::::::::::::::::::::------=-::     ","                                                                ","                                                                ","                                                                ","                                                                ","                                                                ","                                                                ","                                                                ","                                                                ","                                                                "]}</script>
+  <script src="script.js" defer></script>
+</body>
+</html>
