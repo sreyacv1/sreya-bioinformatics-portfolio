@@ -1,9 +1,0 @@
-{
-  "name": "sreya-bioinformatics-portfolio",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "test": "node --test",
-    "check": "node --check script.js"
-  }
-}
